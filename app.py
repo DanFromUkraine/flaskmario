@@ -40,7 +40,8 @@ def generate_pyramid(height):
         pyramid.append(f"{spaces}{hashes}  {hashes}")
     return "<br>".join(pyramid)
 
+with app.app_context():
+    init_db()
+
 if __name__ == "__main__":
-    with app.app_context():
-        init_db()  # Initialize the database on app start
     app.run(debug=True)
